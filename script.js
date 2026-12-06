@@ -153,5 +153,21 @@ function deleteTask(id) {
   renderTasks();
 }
 
+/* ===== 7. الحفظ والتحميل من localStorage ===== */
+/* localStorage: مساحة تخزين صغيرة جوه المتصفح، البيانات بتفضل بعد الـ refresh */
+const STORAGE_KEY = "task-manager-tasks";
+
+/* بنحول الـ array لنص JSON ونحفظه */
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+/* بنقرأ النص ونرجعه array تاني */
+function loadTasks() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) tasks = JSON.parse(saved);
+}
+
 /* ===== تشغيل الصفحة ===== */
-renderTasks();
+loadTasks();    /* بنحمّل المهام المحفوظة الأول */
+renderTasks();  /* وبعدين نرسم */
