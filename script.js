@@ -103,5 +103,55 @@ function updateCounters() {
   }).length;
 }
 
+/* ===== 6. أزرار الكارت وتغيير الحالة ===== */
+/* listener واحد على الليستة كلها بيمسك أي زرار جواها (event delegation) */
+taskList.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) return; /* مش زرار؟ مفيش حاجة نعملها */
+
+  const id = Number(button.dataset.id);
+  const action = button.dataset.action;
+
+  if (action === "complete") markComplete(id);
+  if (action === "edit") editTask(id);
+  if (action === "delete") deleteTask(id);
+});
+
+/* تغيير الحالة من القائمة المنسدلة */
+taskList.addEventListener("change", function (event) {
+  if (event.target.dataset.action === "status") {
+    changeStatus(Number(event.target.dataset.id), event.target.value);
+  }
+});
+
+function changeStatus(id, status) {
+  findTask(id).status = status;
+  renderTasks();
+}
+
+function markComplete(id) {
+  changeStatus(id, "Completed");
+}
+
+/* تعديل العنوان بسأل عليه بـ prompt */
+function editTask(id) {
+  const task = findTask(id);
+  const newTitle = prompt("New title for this task:", task.title);
+  if (newTitle === null) return; /* المستخدم دوس Cancel */
+  if (newTitle.trim() === "") return; /* عنوان فاضي مرفوض */
+  task.title = newTitle.trim();
+  renderTasks();
+}
+
+/* المسح بيحتاج تأكيد الأول */
+function deleteTask(id) {
+  const task = findTask(id);
+  if (!confirm('Delete "' + task.title + '"?')) return; /* Cancel */
+  tasks = tasks.filter(function (item) {
+    return item.id !== id;
+  });
+  renderTasks();
+}
+
 /* ===== تشغيل الصفحة ===== */
 renderTasks();
