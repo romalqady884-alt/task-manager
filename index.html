@@ -43,7 +43,10 @@
           </select>
           <input id="dueDate" type="date">
         </div>
-        <button type="submit">Add task</button>
+        <!-- زرار الإضافة: نصه بيتغير لـ Save changes في وضع التعديل -->
+        <button type="submit" id="saveButton">Add task</button>
+        <!-- زرار الإلغاء: مخفي، وبيظهر بس لما نكون بنعدل مهمة -->
+        <button type="button" id="cancelEdit" hidden style="background:#1e1e2b;color:#f2f2f7;border:1px solid #2b2b3a">Cancel edit</button>
       </form>
     </section>
 
