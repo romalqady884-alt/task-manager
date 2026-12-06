@@ -29,19 +29,40 @@ form.addEventListener("submit", function (event) {
 
   const title = document.getElementById("title").value.trim();
   if (title === "") return; /* العنوان مطلوب */
-
-  /* بنقرأ قيم الفورم ونعمل منها object ونحطه في الـ array */
-  tasks.push({
-    id: Date.now(), /* رقم فريد لكل مهمة */
+/* بنقرأ قيم الفورم كلها مرة واحدة */
+  const values = {
     title: title,
     description: document.getElementById("description").value.trim(),
     priority: document.getElementById("priority").value,
     status: document.getElementById("status").value,
     dueDate: document.getElementById("dueDate").value
-  });
+  };
 
-  form.reset();   /* بنفضي الفورم */
-  renderTasks();  /* بنعيد الرسم */
+  if (editingId !== null) {
+    /* وضع التعديل: بنغيّر نفس المهمة، مش بنضيف واحدة جديدة */
+    const task = findTask(editingId);
+    if (task) {
+      task.title = values.title;
+      task.description = values.description;
+      task.priority = values.priority;
+      task.status = values.status;
+      task.dueDate = values.dueDate;
+    }
+    cancelEdit(); /* بنرجع الفورم لوضع الإضافة */
+  } else {
+    /* وضع الإضافة: مهمة جديدة بـ id جديد */
+    tasks.push({
+      id: Date.now(), /* رقم فريد لكل مهمة */
+      title: values.title,
+      description: values.description,
+      priority: values.priority,
+      status: values.status,
+      dueDate: values.dueDate
+    });
+    form.reset(); /* بنفضي الفورم */
+  }
+
+  renderTasks(); /* بنعيد الرسم (والرسم بيحفظ) */
 });
 /* ===== 4. بناء كارت مهمة واحدة ===== */
 /* بترجع عنصر li جاهز فيه العنوان والوصف والشارات والأزرار */
@@ -139,15 +160,38 @@ function markComplete(id) {
   changeStatus(id, "Completed");
 }
 
-/* تعديل العنوان بسأل عليه بـ prompt */
+/*  nullتعديل المهمه لو إحنا في وضع الإضافة */
+let editingId = null;
+
+/* تعديل مهمة: بنحط بياناتها كلها في الفورم، والصفحة تدخل وضع التعديل */
 function editTask(id) {
   const task = findTask(id);
-  const newTitle = prompt("New title for this task:", task.title);
-  if (newTitle === null) return; /* المستخدم دوس Cancel */
-  if (newTitle.trim() === "") return; /* عنوان فاضي مرفوض */
-  task.title = newTitle.trim();
-  renderTasks();
+  if (!task) return;
+
+  editingId = id;
+  document.getElementById("title").value = task.title;
+  document.getElementById("description").value = task.description;
+  document.getElementById("priority").value = task.priority;
+  document.getElementById("status").value = task.status;
+  document.getElementById("dueDate").value = task.dueDate;
+
+  /* بنورّي زرار الإلغاء وبنغيّر نص زرار الحفظ */
+  document.getElementById("cancelEdit").hidden = false;
+  document.getElementById("saveButton").textContent = "Save changes";
+
+  /* بننزل بالفورم لحد ما يبان في الشاشة */
+  document.getElementById("taskForm").scrollIntoView({ behavior: "smooth", block: "center" });
 }
+
+/* إلغاء التعديل: الفورم يرجع فاضي ويرجع وضع الإضافة */
+function cancelEdit() {
+  editingId = null;
+  form.reset();
+  document.getElementById("cancelEdit").hidden = true;
+  document.getElementById("saveButton").textContent = "Add task";
+}
+
+document.getElementById("cancelEdit").addEventListener("click", cancelEdit);
 
 /* المسح بيحتاج تأكيد الأول */
 function deleteTask(id) {
