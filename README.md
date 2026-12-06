@@ -26,7 +26,7 @@ There is nothing to install and no server to start.
 - index.html — page structure (header, counters, form, toolbar, task list)
 - style.css — colors, layout, cards, form, mobile breakpoint
 - script.js — all the logic: add, render, edit, delete, counters, storage, search
-- screenshots/desktop.png and screenshots/mobile.png — the screenshots used below
+- screenshots/desktop.png and screenshots/mobile.jpeg — the screenshots used below
 - README.md — this file
 
 ## How it works
@@ -41,7 +41,7 @@ There is nothing to install and no server to start.
 
 | Desktop | Mobile |
 | --- | --- |
-| ![Desktop view](screenshots/desktop.png) | ![Mobile view](screenshots/mobile.png) |
+| ![Desktop view](screenshots/desktop.png) | ![Mobile view](screenshots/mobile.jpeg) |
 
 ## AI use disclosure
 
