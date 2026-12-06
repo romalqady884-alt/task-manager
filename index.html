@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Task Manager</title>
+  <!-- ملف التنسيق: كل الشكل والألوان -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== الهيدر: اسم المشروع وجملة قصيرة ===== -->
+  <header class="app-header">
+    <h1>Mini Task Manager</h1>
+    <p>Organize your work, one task at a time.</p>
+  </header>
+
+  <main class="container">
+    <!-- ===== الأرقام التلاتة: الإجمالي / المكتمل / قيد التنفيذ ===== -->
+    <section class="stats">
+      <div class="stat-card"><span id="totalCount">0</span><p>Total tasks</p></div>
+      <div class="stat-card"><span id="completedCount">0</span><p>Completed</p></div>
+      <div class="stat-card"><span id="progressCount">0</span><p>In progress</p></div>
+    </section>
+
+    <!-- ===== فورم إضافة مهمة جديدة ===== -->
+    <section class="panel">
+      <h2>Add a new task</h2>
+      <form id="taskForm">
+        <!-- العنوان مطلوب، والوصف اختياري -->
+        <input id="title" type="text" placeholder="Task title" required>
+        <textarea id="description" rows="2" placeholder="Description (optional)"></textarea>
+        <!-- الأولوية والحالة والتاريخ في سطر واحد على الشاشة الكبيرة -->
+        <div class="form-row">
+          <select id="priority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+          <select id="status">
+            <option value="Pending" selected>Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <input id="dueDate" type="date">
+        </div>
+        <button type="submit">Add task</button>
+      </form>
+    </section>
+
+    <!-- ===== البحث والفلاتر + ليستة المهام ===== -->
+    <section class="panel">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search by title...">
+        <!-- قيمة all معناها: من غير فلتر -->
+        <select id="filterStatus">
+          <option value="all">All statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <select id="filterPriority">
+          <option value="all">All priorities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+      <!-- الجافاسكريبت هو اللي بيحط كارت لكل مهمة جوه الليستة دي -->
+      <ul id="taskList"></ul>
+      <!-- رسالة بتظهر لما مفيش مهام أو مفيش نتايج للبحث -->
+      <p id="emptyState">No tasks yet. Add your first task above.</p>
+    </section>
+  </main>
+
+  <!-- ملف الجافاسكريبت: كل المنطق -->
+  <script src="script.js"></script>
+</body>
+</html>
