@@ -76,10 +76,8 @@ function createTaskCard(task) {
   return li;
 }
 
-/* ===== 5. رسم الليستة وتحديث الأرقام ===== */
-/* بتمسح اللي معروض وترسم من الأول حسب البيانات الحالية */
 function renderTasks() {
-  const visible = tasks;
+  const visible = getVisibleTasks();
 
   taskList.innerHTML = ""; /* بنفضي الليستة */
   visible.forEach(function (task) {
@@ -89,9 +87,17 @@ function renderTasks() {
   updateCounters();
 
   /* لو مفيش حاجة معروضة بنطلع رسالة مناسبة */
-  emptyState.style.display = visible.length === 0 ? "block" : "none";
-}
+  if (visible.length === 0) {
+    emptyState.textContent = tasks.length === 0
+      ? "No tasks yet. Add your first task above."
+      : "No tasks match your search or filters.";
+    emptyState.style.display = "block";
+  } else {
+    emptyState.style.display = "none";
+  }
 
+  saveTasks(); /* بنحفظ بعد كل رسم عشان اللي على الشاشة هو اللي في التخزين */
+}
 /* الأرقام التلاتة بتتحسب من كل المهام مش من المعروض */
 function updateCounters() {
   document.getElementById("totalCount").textContent = tasks.length;
@@ -167,6 +173,31 @@ function loadTasks() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) tasks = JSON.parse(saved);
 }
+
+/* ===== 8. البحث والفلاتر ===== */
+const searchInput = document.getElementById("searchInput");
+const filterStatus = document.getElementById("filterStatus");
+const filterPriority = document.getElementById("filterPriority");
+
+/* بترجع بس المهام اللي تحقق الشروط التلاتة */
+function getVisibleTasks() {
+  /* lowercase عشان البحث ميفرقش بين حروف كبيرة وصغيرة */
+  const text = searchInput.value.trim().toLowerCase();
+  const status = filterStatus.value;
+  const priority = filterPriority.value;
+
+  return tasks.filter(function (task) {
+    const matchesText = task.title.toLowerCase().includes(text);
+    const matchesStatus = status === "all" || task.status === status;
+    const matchesPriority = priority === "all" || task.priority === priority;
+    return matchesText && matchesStatus && matchesPriority;
+  });
+}
+
+/* أي تغيير في البحث أو الفلاتر بيعيد الرسم */
+searchInput.addEventListener("input", renderTasks);
+filterStatus.addEventListener("change", renderTasks);
+filterPriority.addEventListener("change", renderTasks);
 
 /* ===== تشغيل الصفحة ===== */
 loadTasks();    /* بنحمّل المهام المحفوظة الأول */
