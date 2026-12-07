@@ -2,6 +2,8 @@
 
 A small task manager built with plain HTML, CSS and JavaScript. No framework, no backend, no build step: open the page and it works.
 
+**Live demo:** https://romalqady884-alt.github.io/task-manager/
+
 ## Features
 
 - Add a task with a title, description, priority (Low / Medium / High), status (Pending / In Progress / Completed) and a due date.
@@ -36,6 +38,13 @@ There is nothing to install and no server to start.
 - The same form handles adding and editing. editingId holds the id of the task being edited, or null in add mode: if it holds an id, submitting updates that task; if it is null, submitting creates a new one with a fresh Date.now() id.
 - saveTasks() stores the array in localStorage as JSON after every render, and loadTasks() reads it back when the page opens.
 - getVisibleTasks() returns the tasks that match the search box and the two filters; the counters always show totals for all tasks.
+
+## Implementation notes and challenges
+
+- Approach: I built the structure first (header, counters, form, toolbar, list), then added behaviour one step at a time (create and render, then edit/delete/status, then localStorage, then search and filters), one commit per step.
+- One source of truth: every change updates the tasks array and renderTasks() redraws the list and counters, so screen and data cannot drift apart.
+- Editing reuses the add form: editingId decides whether a submit creates a task or updates the existing one, so nothing is duplicated.
+- Challenges: edit mode, because one form had to behave differently in two states and still reset after save or cancel, and the mobile layout, where the form row and toolbar collapse to one column under 600px.
 
 ## Screenshots
 
