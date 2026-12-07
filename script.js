@@ -97,6 +97,8 @@ function createTaskCard(task) {
   return li;
 }
 
+/* ===== 5. رسم الليستة وتحديث الأرقام ===== */
+/* بتمسح اللي معروض وترسم من الأول حسب البيانات الحالية */
 function renderTasks() {
   const visible = getVisibleTasks();
 
