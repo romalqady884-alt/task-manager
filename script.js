@@ -245,6 +245,35 @@ searchInput.addEventListener("input", renderTasks);
 filterStatus.addEventListener("change", renderTasks);
 filterPriority.addEventListener("change", renderTasks);
 
+/* ===== 9. تبديل الوضع الغامق والفاتح ===== */
+/* الوضع بيتخزن في localStorage بنفس طريقة المهام */
+const THEME_KEY = "task-manager-theme";
+const themeToggle = document.getElementById("themeToggle");
+
+/* لو html عليه data-theme="light" يبقى إحنا في الوضع الفاتح */
+function isLightTheme() {
+  return document.documentElement.getAttribute("data-theme") === "light";
+}
+
+/* نص الزرار بيتغير حسب الوضع اللي إحنا فيه */
+function updateThemeButton() {
+  themeToggle.textContent = isLightTheme() ? "Dark mode" : "Light mode";
+}
+
+/* الضغط على الزرار: نقلب الوضع، نحفظه في المتصفح، ونغيّر نص الزرار */
+themeToggle.addEventListener("click", function () {
+  if (isLightTheme()) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem(THEME_KEY, "dark");
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem(THEME_KEY, "light");
+  }
+  updateThemeButton();
+});
+
+updateThemeButton();
+
 /* ===== تشغيل الصفحة ===== */
 loadTasks();    /* بنحمّل المهام المحفوظة الأول */
 renderTasks();  /* وبعدين نرسم */
