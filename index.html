@@ -7,10 +7,19 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d61f8c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <!-- ملف التنسيق: كل الشكل والألوان -->
   <link rel="stylesheet" href="style.css">
+  <!-- (غامق/فاتح)  -->
+  <script>
+    if (localStorage.getItem("task-manager-theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  </script>
+  
 </head>
 <body>
   <!-- ===== الهيدر: اسم المشروع وجملة قصيرة ===== -->
   <header class="app-header">
+    <!-- زرار تبديل الوضع: بينقل الصفحة بين الغامق والفاتح -->
+    <button type="button" id="themeToggle" class="theme-toggle">Light mode</button>
     <h1>Mini Task Manager</h1>
     <p>Organize your work, one task at a time.</p>
   </header>
@@ -46,8 +55,8 @@
         </div>
         <!-- زرار الإضافة: نصه بيتغير لـ Save changes في وضع التعديل -->
         <button type="submit" id="saveButton">Add task</button>
-        <!-- زرار الإلغاء: مخفي، وبيظهر بس لما نكون بنعدل مهمة -->
-        <button type="button" id="cancelEdit" hidden style="background:#1e1e2b;color:#f2f2f7;border:1px solid #2b2b3a">Cancel edit</button>
+        <button type="button" id="cancelEdit" hidden style="background:var(--card-2);color:var(--text);border:1px solid var(--border)">Cancel edit</button>
+       
       </form>
     </section>
 
