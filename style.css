@@ -32,6 +32,7 @@ body {
 /* ===== 3. الهيدر ===== */
 /* هيدر غامق بخط فوشيا سفلي، والعنوان نفسه فوشيا فاتح عشان يتقري على الغامق */
 .app-header {
+  position: relative; 
   background: #12121a;
   border-bottom: 2px solid var(--primary);
   padding: 28px 20px;
@@ -178,4 +179,57 @@ button {
   /* الستاتس لوحده في سطر، والتلات أزرار يتقاسموا السطر */
   .task-actions .status-select { flex: 1 1 100%; }
   .task-actions button { flex: 1 1 0; font-size: 12px; padding: 9px 6px; }
+}
+
+/* ===== 9. الوضع الفاتح (Light mode) ===== */
+/* نفس المتغيرات اللي فوق بس بألوان فاتحة، وبيتفعّل لما وسم html ياخد data-theme="light" */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f4fa;
+  --card: #ffffff;
+  --card-2: #eeeef6;
+  --text: #1b1b24;
+  --muted: #5b5b70;
+  --primary: #c2187f;
+  --primary-dark: #9d1266;
+  --accent: #a8146b;
+  --accent-soft: rgba(194, 24, 127, 0.1);
+  --border: #d9d9e6;
+  --low: #0f9d6e;
+  --medium: #d18b00;
+  --high: #e11d48;
+  --shadow: 0 8px 24px rgba(25, 25, 50, 0.1);
+}
+
+[data-theme="light"] .app-header { background: #ffffff; }
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea { background: #f7f7fc; }
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder { color: #8a8a9e; }
+[data-theme="light"] .task-card { background: #fbfbfe; }
+[data-theme="light"] .task-card.done h3 { color: #8a8a9c; }
+[data-theme="light"] .badge { border-color: rgba(194, 24, 127, 0.28); }
+[data-theme="light"] .badge.due { background: #eeeef6; }
+[data-theme="light"] .priority-low { background: rgba(15, 157, 110, 0.12); color: #0b6b4c; border-color: rgba(15, 157, 110, 0.32); }
+[data-theme="light"] .priority-medium { background: rgba(209, 139, 0, 0.14); color: #8a5a00; border-color: rgba(209, 139, 0, 0.34); }
+[data-theme="light"] .priority-high { background: rgba(225, 29, 72, 0.1); color: #a80f36; border-color: rgba(225, 29, 72, 0.3); }
+[data-theme="light"] .task-actions button:hover { background: #e6e6f0; border-color: #c9c9da; }
+[data-theme="light"] .task-actions button[data-action="delete"] { background: rgba(225, 29, 72, 0.1); color: #a80f36; border-color: rgba(225, 29, 72, 0.28); }
+
+/* ===== 10. زرار تبديل الوضع ===== */
+.theme-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 7px 12px;
+  font-size: 13px;
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 600px) {
+  .theme-toggle { position: static; display: block; margin: 0 auto 10px; }
 }
